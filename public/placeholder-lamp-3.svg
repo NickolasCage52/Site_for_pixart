@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="16" fill="#f5f0e8"/>
+  <ellipse cx="200" cy="370" rx="50" ry="10" fill="#d4c5a0" opacity="0.5"/>
+  <rect x="190" y="250" width="20" height="120" rx="3" fill="#666"/>
+  <path d="M200 250 Q 160 200 180 140" stroke="#666" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="178" cy="138" r="25" fill="#e76f51" opacity="0.8"/>
+  <circle cx="178" cy="138" r="15" fill="#fbbf24" opacity="0.5"/>
+  <rect x="170" y="340" width="60" height="30" rx="5" fill="#888"/>
+  <text x="200" y="40" text-anchor="middle" font-family="serif" font-size="16" fill="#8b6914">Industrial Arm</text>
+</svg>

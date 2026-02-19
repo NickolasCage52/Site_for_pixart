@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="16" fill="#f5f0e8"/>
+  <ellipse cx="200" cy="370" rx="70" ry="10" fill="#d4c5a0" opacity="0.5"/>
+  <rect x="185" y="200" width="30" height="170" rx="4" fill="#b8860b"/>
+  <rect x="165" y="190" width="70" height="20" rx="3" fill="#cd9b1d"/>
+  <path d="M130 190 C130 90 270 90 270 190" fill="#2a9d8f" opacity="0.8"/>
+  <path d="M145 190 C145 110 255 110 255 190" fill="#3ab7a5" opacity="0.5"/>
+  <ellipse cx="200" cy="140" rx="15" ry="25" fill="#fff8e7" opacity="0.3"/>
+  <text x="200" y="40" text-anchor="middle" font-family="serif" font-size="16" fill="#8b6914">Banker's Green</text>
+</svg>

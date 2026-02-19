@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="16" fill="#f5f0e8"/>
+  <ellipse cx="200" cy="370" rx="65" ry="10" fill="#d4c5a0" opacity="0.5"/>
+  <rect x="190" y="260" width="20" height="110" rx="10" fill="#cd9b1d"/>
+  <ellipse cx="200" cy="260" rx="70" ry="50" fill="#e76f51" opacity="0.75"/>
+  <ellipse cx="200" cy="250" rx="55" ry="40" fill="#fbbf24" opacity="0.4"/>
+  <ellipse cx="200" cy="245" rx="30" ry="20" fill="#fff8e7" opacity="0.3"/>
+  <text x="200" y="40" text-anchor="middle" font-family="serif" font-size="16" fill="#8b6914">Mushroom 70's</text>
+</svg>

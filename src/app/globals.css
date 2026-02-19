@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f0e8;
+  --color-paper-dark: #ebe4d4;
+  --color-sepia: #8b6914;
+  --color-sepia-light: #c49b2f;
+  --color-retro-teal: #2a9d8f;
+  --color-retro-teal-dark: #1f7a6f;
+  --color-retro-orange: #e76f51;
+  --color-retro-orange-dark: #c45a3f;
+  --color-night: #1a1a2e;
+  --color-night-surface: #23233d;
+  --color-night-card: #2d2d4a;
+  --color-lamp-glow: #fbbf24;
+  --color-lamp-glow-soft: rgba(251, 191, 36, 0.15);
+  --color-warm-white: #fff8e7;
+  --color-text-night: #e8e0d0;
+  --font-display: var(--font-playfair);
+  --font-body: var(--font-inter);
+}
+
+:root {
+  --bg: var(--color-paper);
+  --bg-surface: var(--color-paper-dark);
+  --text-primary: #2d2a26;
+  --text-secondary: #5c564e;
+  --accent: var(--color-retro-teal);
+  --accent-hover: var(--color-retro-teal-dark);
+  --accent-warm: var(--color-retro-orange);
+  --accent-warm-hover: var(--color-retro-orange-dark);
+  --card-bg: #ffffff;
+  --card-border: rgba(139, 105, 20, 0.15);
+  --glow-opacity: 0;
+  --candle-opacity: 0.35;
+  --badge-bg: var(--color-sepia-light);
+  --badge-text: #ffffff;
+  --section-alt: rgba(42, 157, 143, 0.04);
+}
+
+.dark {
+  --bg: var(--color-night);
+  --bg-surface: var(--color-night-surface);
+  --text-primary: var(--color-text-night);
+  --text-secondary: #a89e8c;
+  --accent: var(--color-lamp-glow);
+  --accent-hover: #f59e0b;
+  --accent-warm: var(--color-retro-orange);
+  --accent-warm-hover: #ef8a6a;
+  --card-bg: var(--color-night-card);
+  --card-border: rgba(251, 191, 36, 0.15);
+  --glow-opacity: 1;
+  --candle-opacity: 0.55;
+  --badge-bg: var(--color-lamp-glow);
+  --badge-text: #1a1a2e;
+  --section-alt: rgba(251, 191, 36, 0.03);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, sans-serif;
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+.dark ::selection {
+  background: var(--color-lamp-glow);
+  color: var(--color-night);
+}
+
+/* Paper texture overlay for light mode */
+.paper-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+.dark .paper-texture::before {
+  opacity: 0.015;
+}
+
+/* Lamp glow effect for dark mode */
+.lamp-glow {
+  position: relative;
+}
+
+.lamp-glow::after {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 200px;
+  background: radial-gradient(ellipse, var(--color-lamp-glow-soft) 0%, transparent 70%);
+  opacity: var(--glow-opacity);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-lamp-glow);
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" rx="16" fill="#f5f0e8"/>
+  <ellipse cx="200" cy="370" rx="55" ry="10" fill="#d4c5a0" opacity="0.5"/>
+  <rect x="188" y="220" width="24" height="150" rx="4" fill="#8b6914"/>
+  <rect x="175" y="210" width="50" height="20" rx="3" fill="#a0782c"/>
+  <path d="M145 210 C145 130 255 130 255 210" fill="#e76f51" opacity="0.4"/>
+  <path d="M145 210 C145 130 200 130 200 210" fill="#fbbf24" opacity="0.5"/>
+  <path d="M200 210 C200 130 255 130 255 210" fill="#2a9d8f" opacity="0.5"/>
+  <path d="M160 210 C160 150 240 150 240 210" fill="#fcd34d" opacity="0.3"/>
+  <text x="200" y="40" text-anchor="middle" font-family="serif" font-size="16" fill="#8b6914">Tiffany Mini</text>
+</svg>
