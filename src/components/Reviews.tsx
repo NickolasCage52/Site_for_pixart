@@ -2,6 +2,7 @@
 
 import { Star, Quote } from "lucide-react";
 import { siteCopy } from "@/data/copy";
+import { useUI } from "@/lib/ui/ui-context";
 import { SectionReveal } from "./SectionReveal";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -9,6 +10,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 export function Reviews() {
   const { title, items } = siteCopy.reviews;
   const reducedMotion = useReducedMotion();
+  const { openDialog } = useUI();
 
   return (
     <section id="reviews" className="py-20 relative z-10">
@@ -70,9 +72,10 @@ export function Reviews() {
         <SectionReveal delay={0.3}>
           <div className="flex flex-wrap justify-center gap-8 mt-14">
             {siteCopy.trustBadges.map((badge) => (
-              <div
+              <button
                 key={badge.label}
-                className="flex items-center gap-2 text-sm font-medium"
+                onClick={() => openDialog("delivery", { tab: "delivery" })}
+                className="flex items-center gap-2 text-sm font-medium cursor-pointer transition-opacity hover:opacity-80"
                 style={{ color: "var(--text-secondary)" }}
               >
                 <div
@@ -85,7 +88,7 @@ export function Reviews() {
                   <span style={{ color: "var(--accent)" }}>✓</span>
                 </div>
                 {badge.label}
-              </div>
+              </button>
             ))}
           </div>
         </SectionReveal>

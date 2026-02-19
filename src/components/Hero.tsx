@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { siteCopy } from "@/data/copy";
 import { track } from "@/lib/utils";
+import { useUI } from "@/lib/ui/ui-context";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { ReactNode } from "react";
@@ -34,6 +35,7 @@ function Reveal({
 export function Hero() {
   const c = siteCopy.hero;
   const reducedMotion = useReducedMotion();
+  const { openDialog } = useUI();
 
   return (
     <section
@@ -101,9 +103,10 @@ export function Hero() {
 
             <Reveal delay={0.65} className="flex flex-wrap gap-6 pt-4">
               {siteCopy.trustBadges.map((badge) => (
-                <div
+                <button
                   key={badge.label}
-                  className="flex items-center gap-2 text-sm"
+                  onClick={() => openDialog("delivery", { tab: "delivery" })}
+                  className="flex items-center gap-2 text-sm cursor-pointer transition-opacity hover:opacity-80"
                   style={{ color: "var(--text-secondary)" }}
                 >
                   <div
@@ -113,7 +116,7 @@ export function Hero() {
                     <span style={{ color: "var(--accent)" }}>✓</span>
                   </div>
                   {badge.label}
-                </div>
+                </button>
               ))}
             </Reveal>
           </div>

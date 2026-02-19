@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Star, ShoppingCart } from "lucide-react";
+import { Star, ShoppingCart, Eye } from "lucide-react";
 import { products, type Product } from "@/data/products";
 import { siteCopy } from "@/data/copy";
 import { formatPrice, track } from "@/lib/utils";
+import { useUI } from "@/lib/ui/ui-context";
 import { SectionReveal } from "./SectionReveal";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const reducedMotion = useReducedMotion();
+  const { openDialog, showToast } = useUI();
 
   const badgeLabels: Record<string, string> = {
     bestseller: "Хит продаж",
@@ -97,7 +99,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
             </span>
           </div>
 
-          {/* Price + CTA */}
+          {/* Price + CTAs */}
           <div className="flex items-center justify-between pt-2">
             <div className="flex items-baseline gap-2">
               <span
@@ -116,14 +118,34 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
               )}
             </div>
 
-            <button
-              onClick={() => track("add_to_cart", { product: product.id })}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-105 active:scale-95"
-              style={{ background: "var(--accent)" }}
-            >
-              <ShoppingCart className="w-4 h-4" />
-              <span className="hidden sm:inline">Купить</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  track("product_details", { product: product.id });
+                  openDialog("product-details", { product });
+                }}
+                className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 hover:scale-105 active:scale-95"
+                style={{
+                  color: "var(--accent)",
+                  border: "1px solid var(--card-border)",
+                }}
+                aria-label={`Подробнее о ${product.name}`}
+              >
+                <Eye className="w-4 h-4" />
+                <span className="hidden lg:inline">Подробнее</span>
+              </button>
+              <button
+                onClick={() => {
+                  track("add_to_cart", { product: product.id });
+                  openDialog("quick-buy", { product });
+                }}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:scale-105 active:scale-95"
+                style={{ background: "var(--accent)" }}
+              >
+                <ShoppingCart className="w-4 h-4" />
+                <span className="hidden sm:inline">Купить</span>
+              </button>
+            </div>
           </div>
         </div>
       </motion.div>

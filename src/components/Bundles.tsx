@@ -4,6 +4,7 @@ import { Gift, Package, Briefcase } from "lucide-react";
 import { bundles } from "@/data/products";
 import { siteCopy } from "@/data/copy";
 import { formatPrice, track } from "@/lib/utils";
+import { useUI } from "@/lib/ui/ui-context";
 import { SectionReveal } from "./SectionReveal";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -13,6 +14,7 @@ const bundleIcons = [Package, Gift, Briefcase];
 export function Bundles() {
   const { title, subtitle, ribbon } = siteCopy.bundles;
   const reducedMotion = useReducedMotion();
+  const { openDialog } = useUI();
 
   return (
     <section
@@ -119,7 +121,10 @@ export function Bundles() {
                     </p>
 
                     <button
-                      onClick={() => track("bundle_cta", { bundle: bundle.id })}
+                      onClick={() => {
+                        track("bundle_cta", { bundle: bundle.id });
+                        openDialog("quick-buy", { bundle });
+                      }}
                       className="w-full py-3 rounded-xl text-sm font-bold text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
                       style={{ background: "var(--accent)" }}
                     >

@@ -2,9 +2,11 @@
 
 import { Lamp, Phone, Mail, MapPin } from "lucide-react";
 import { siteCopy } from "@/data/copy";
+import { useUI } from "@/lib/ui/ui-context";
 
 export function Footer() {
   const c = siteCopy.footer;
+  const { openDialog } = useUI();
 
   return (
     <footer
@@ -115,16 +117,20 @@ export function Footer() {
             <p className="mt-1 opacity-70">{c.legal}</p>
           </div>
           <div className="flex gap-4">
-            {c.links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-xs underline transition-colors hover:opacity-80"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                {link.label}
-              </a>
-            ))}
+            <button
+              onClick={() => openDialog("policy", { tab: "policy" })}
+              className="text-xs underline transition-colors hover:opacity-80 cursor-pointer"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Политика конфиденциальности
+            </button>
+            <button
+              onClick={() => openDialog("policy", { tab: "oferta" })}
+              className="text-xs underline transition-colors hover:opacity-80 cursor-pointer"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Публичная оферта
+            </button>
           </div>
         </div>
       </div>

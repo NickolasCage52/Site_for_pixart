@@ -8,6 +8,7 @@ import { siteCopy } from "@/data/copy";
 import { getQuizRecommendation, type QuizAnswers } from "@/data/quiz-mapping";
 import { formatPrice, track } from "@/lib/utils";
 import { validateLeadForm, type LeadFormData, type LeadFormErrors } from "@/lib/validation";
+import { useUI } from "@/lib/ui/ui-context";
 import { SectionReveal } from "./SectionReveal";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
@@ -16,6 +17,7 @@ type QuizState = "idle" | "active" | "result" | "form" | "success";
 export function Quiz() {
   const c = siteCopy.quiz;
   const reducedMotion = useReducedMotion();
+  const { openDialog: openUIDialog } = useUI();
 
   const [state, setState] = useState<QuizState>("idle");
   const [step, setStep] = useState(0);
@@ -394,9 +396,13 @@ export function Quiz() {
 
                 <p className="text-xs text-center" style={{ color: "var(--text-secondary)" }}>
                   Нажимая кнопку, вы соглашаетесь с{" "}
-                  <a href="#" className="underline">
+                  <button
+                    type="button"
+                    onClick={() => openUIDialog("policy", { tab: "policy" })}
+                    className="underline cursor-pointer"
+                  >
                     политикой конфиденциальности
-                  </a>
+                  </button>
                 </p>
               </div>
             )}

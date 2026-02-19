@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import { Loader2, CheckCircle2, Send } from "lucide-react";
 import { siteCopy } from "@/data/copy";
 import { track } from "@/lib/utils";
+import { useUI } from "@/lib/ui/ui-context";
 import { SectionReveal } from "./SectionReveal";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function CTAForm() {
   const c = siteCopy.finalCta;
   const reducedMotion = useReducedMotion();
+  const { openDialog } = useUI();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -100,9 +102,13 @@ export function CTAForm() {
                 </button>
                 <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
                   Нажимая кнопку, вы соглашаетесь с{" "}
-                  <a href="#" className="underline">
+                  <button
+                    type="button"
+                    onClick={() => openDialog("policy", { tab: "policy" })}
+                    className="underline cursor-pointer"
+                  >
                     политикой конфиденциальности
-                  </a>
+                  </button>
                 </p>
               </div>
             </div>
