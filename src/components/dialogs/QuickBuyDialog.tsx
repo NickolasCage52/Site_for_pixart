@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 import { useUI } from "@/lib/ui/ui-context";
 import { DialogShell } from "./DialogShell";
 import { formatPrice, track } from "@/lib/utils";
+import { validateLeadForm } from "@/lib/validation";
 
 export function QuickBuyDialog() {
   const { dialogPayload, closeDialog, showToast } = useUI();
@@ -14,8 +16,10 @@ export function QuickBuyDialog() {
   const item = product || bundle;
 
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
 
   if (!item) return null;
 
@@ -24,13 +28,44 @@ export function QuickBuyDialog() {
   const image = product?.image;
 
   const handleSubmit = async () => {
-    if (!phone.trim() || phone.trim().length < 7) return;
+    setError("");
+    const errors = validateLeadForm({ name: "QuickBuy", phone, email: "" });
+    if (errors.phone || !phone.trim()) {
+      setError(errors.phone || "Введите телефон");
+      return;
+    }
+    if (!consent) {
+      setError("Необходимо согласие на обработку персональных данных");
+      return;
+    }
     setLoading(true);
     track("quick_buy_submit", { item: product?.id ?? bundle?.id, phone });
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setDone(true);
-    track("quick_buy_success");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "QuickBuy",
+          phone: phone.trim(),
+          consentPersonalData: true,
+          consentMarketing: false,
+          source: "quick_buy",
+          productId: product?.id ?? undefined,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError((data as { error?: string }).error || "Ошибка отправки");
+        setLoading(false);
+        return;
+      }
+      setLoading(false);
+      setDone(true);
+      track("quick_buy_success");
+    } catch {
+      setError("Ошибка отправки. Попробуйте ещё раз.");
+      setLoading(false);
+    }
   };
 
   const handleClose = () => {
@@ -82,9 +117,23 @@ export function QuickBuyDialog() {
             </p>
           </div>
 
+          <label className="flex items-start gap-2 cursor-pointer text-sm">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-0.5 flex-shrink-0"
+            />
+            <span style={{ color: "var(--text-secondary)" }}>
+              Согласен на обработку <Link href="/privacy" className="underline" target="_blank" rel="noopener noreferrer">персональных данных</Link> *
+            </span>
+          </label>
+
+          {error && <p className="text-xs" style={{ color: "var(--accent-warm)" }}>{error}</p>}
+
           <button
             onClick={handleSubmit}
-            disabled={loading || phone.trim().length < 7}
+            disabled={loading || !phone.trim() || !consent}
             className="w-full py-3.5 rounded-xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
             style={{ background: "var(--accent)" }}
           >

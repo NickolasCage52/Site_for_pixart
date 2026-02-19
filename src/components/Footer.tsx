@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { Lamp, Phone, Mail, MapPin } from "lucide-react";
 import { siteCopy } from "@/data/copy";
-import { useUI } from "@/lib/ui/ui-context";
+import { legal } from "@/data/legal";
+import { useConsentUI } from "@/lib/consent/ConsentContext";
 
 export function Footer() {
   const c = siteCopy.footer;
-  const { openDialog } = useUI();
+  const { openPreferences } = useConsentUI();
 
   return (
     <footer
@@ -63,9 +65,12 @@ export function Footer() {
                 className="flex items-center gap-2 text-sm"
                 style={{ color: "var(--text-secondary)" }}
               >
-                <MapPin className="w-4 h-4" style={{ color: "var(--accent)" }} />
+                <MapPin className="w-4 h-4" style={{ color: "var(--accent)" }} aria-hidden />
                 {c.contacts.address}
               </div>
+              <p className="text-xs mt-1" style={{ color: "var(--text-secondary)", opacity: 0.9 }}>
+                {legal.workingHours}
+              </p>
             </div>
           </div>
 
@@ -114,22 +119,46 @@ export function Footer() {
         >
           <div className="text-xs text-center sm:text-left" style={{ color: "var(--text-secondary)" }}>
             <p>{c.copyright}</p>
-            <p className="mt-1 opacity-70">{c.legal}</p>
+            <p className="mt-1 opacity-70">
+              {legal.operatorName} · ИНН {legal.inn} · ОГРНИП {legal.ogrn}
+            </p>
           </div>
-          <div className="flex gap-4">
-            <button
-              onClick={() => openDialog("policy", { tab: "policy" })}
-              className="text-xs underline transition-colors hover:opacity-80 cursor-pointer"
+          <div className="flex flex-wrap gap-4 justify-center sm:justify-end">
+            <Link
+              href="/privacy"
+              className="text-xs underline transition-colors hover:opacity-80"
               style={{ color: "var(--text-secondary)" }}
             >
               Политика конфиденциальности
-            </button>
-            <button
-              onClick={() => openDialog("policy", { tab: "oferta" })}
-              className="text-xs underline transition-colors hover:opacity-80 cursor-pointer"
+            </Link>
+            <Link
+              href="/cookies"
+              className="text-xs underline transition-colors hover:opacity-80"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Политика cookies
+            </Link>
+            <Link
+              href="/offer"
+              className="text-xs underline transition-colors hover:opacity-80"
               style={{ color: "var(--text-secondary)" }}
             >
               Публичная оферта
+            </Link>
+            <Link
+              href="/delivery-return"
+              className="text-xs underline transition-colors hover:opacity-80"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Доставка и возврат
+            </Link>
+            <button
+              type="button"
+              onClick={openPreferences}
+              className="text-xs underline transition-colors hover:opacity-80 cursor-pointer"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              Настройки cookies
             </button>
           </div>
         </div>

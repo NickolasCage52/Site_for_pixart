@@ -6,9 +6,11 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 import Image from "next/image";
 import { siteCopy } from "@/data/copy";
 import { getQuizRecommendation, type QuizAnswers } from "@/data/quiz-mapping";
-import { formatPrice, track } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
+import { track } from "@/lib/analytics/track";
 import { validateLeadForm, type LeadFormData, type LeadFormErrors } from "@/lib/validation";
 import { useUI } from "@/lib/ui/ui-context";
+import Link from "next/link";
 import { SectionReveal } from "./SectionReveal";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
@@ -24,6 +26,9 @@ export function Quiz() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [form, setForm] = useState<LeadFormData>({ name: "", phone: "", email: "" });
   const [formErrors, setFormErrors] = useState<LeadFormErrors>({});
+  const [consentPersonal, setConsentPersonal] = useState(false);
+  const [consentMarketing, setConsentMarketing] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const quizSteps = c.steps;
@@ -71,17 +76,45 @@ export function Quiz() {
     : null;
 
   const handleSubmitForm = async () => {
+    setSubmitError("");
     const errors = validateLeadForm(form);
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) return;
+    if (!consentPersonal) {
+      setSubmitError("Необходимо согласие на обработку персональных данных");
+      return;
+    }
 
     setSubmitting(true);
-    track("lead_submit", { form, product: recommendation?.product.id });
+    track("lead_submit", { product: recommendation?.product.id });
 
-    await new Promise((r) => setTimeout(r, 1500));
-    setSubmitting(false);
-    setState("success");
-    track("lead_success");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          email: form.email?.trim() || undefined,
+          consentPersonalData: consentPersonal,
+          consentMarketing,
+          source: "quiz",
+          productId: recommendation?.product.id,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setSubmitError((data as { error?: string }).error || "Ошибка отправки. Попробуйте ещё раз.");
+        setSubmitting(false);
+        return;
+      }
+      setSubmitting(false);
+      setState("success");
+      track("lead_success");
+    } catch {
+      setSubmitError("Ошибка отправки. Проверьте интернет и попробуйте ещё раз.");
+      setSubmitting(false);
+    }
   };
 
   const motionVariants = {
@@ -383,6 +416,36 @@ export function Quiz() {
                   )}
                 </div>
 
+                <label className="flex items-start gap-2 cursor-pointer text-left">
+                  <input
+                    type="checkbox"
+                    checked={consentPersonal}
+                    onChange={(e) => setConsentPersonal(e.target.checked)}
+                    className="mt-1 flex-shrink-0"
+                  />
+                  <span className="text-sm" style={{ color: "var(--text-secondary)" }}>
+                    Согласен на обработку{" "}
+                    <Link href="/privacy" className="underline">
+                      персональных данных
+                    </Link>{" "}
+                    для связи по заявке. *
+                  </span>
+                </label>
+                <label className="flex items-start gap-2 cursor-pointer text-left">
+                  <input
+                    type="checkbox"
+                    checked={consentMarketing}
+                    onChange={(e) => setConsentMarketing(e.target.checked)}
+                    className="mt-1 flex-shrink-0"
+                  />
+                  <span className="text-sm" style={{ color: "var(--text-secondary)" }}>
+                    Хочу получать новости и акции (необязательно).
+                  </span>
+                </label>
+
+                {submitError && (
+                  <p className="text-xs" style={{ color: "var(--accent-warm)" }}>{submitError}</p>
+                )}
                 <button
                   onClick={handleSubmitForm}
                   disabled={submitting}
@@ -393,17 +456,6 @@ export function Quiz() {
                   {submitting && <Loader2 className="w-5 h-5 animate-spin" data-testid="lead-form-loading" />}
                   {submitting ? "Отправляем..." : "Получить предложение"}
                 </button>
-
-                <p className="text-xs text-center" style={{ color: "var(--text-secondary)" }}>
-                  Нажимая кнопку, вы соглашаетесь с{" "}
-                  <button
-                    type="button"
-                    onClick={() => openUIDialog("policy", { tab: "policy" })}
-                    className="underline cursor-pointer"
-                  >
-                    политикой конфиденциальности
-                  </button>
-                </p>
               </div>
             )}
           </div>

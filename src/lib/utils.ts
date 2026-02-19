@@ -11,11 +11,7 @@ export function asset(path: string): string {
   return `${BASE_PATH}${path}`;
 }
 
-export function track(eventName: string, payload?: Record<string, unknown>) {
-  if (typeof window !== "undefined") {
-    console.log(`[Analytics] ${eventName}`, payload);
-  }
-}
+export { track } from "@/lib/analytics/track";
 
 export function formatPrice(price: number): string {
   return new Intl.NumberFormat("ru-RU", {

@@ -1,47 +1,11 @@
-"use client";
-
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { UIProvider } from "@/lib/ui/ui-context";
-import { Navbar } from "@/components/Navbar";
-import { CandleBackground } from "@/components/CandleBackground";
-import { Hero } from "@/components/Hero";
-import { USP } from "@/components/USP";
-import { ProductGrid } from "@/components/ProductGrid";
-import { Bundles } from "@/components/Bundles";
-import { Quiz } from "@/components/Quiz";
-import { Reviews } from "@/components/Reviews";
-import { Comparison } from "@/components/Comparison";
-import { FAQ } from "@/components/FAQ";
-import { CTAForm } from "@/components/CTAForm";
-import { Footer } from "@/components/Footer";
-import { StickyCTA } from "@/components/StickyCTA";
-import { DialogHost } from "@/components/dialogs/DialogHost";
-import { ToastHost } from "@/components/Toast";
+import { JsonLdHome } from "@/components/JsonLdHome";
+import { ClientHome } from "@/components/ClientHome";
 
 export default function Home() {
   return (
-    <ThemeProvider>
-      <UIProvider>
-        <div className="paper-texture relative min-h-screen">
-          <CandleBackground />
-          <Navbar />
-          <main className="relative z-10">
-            <Hero />
-            <USP />
-            <ProductGrid />
-            <Bundles />
-            <Quiz />
-            <Reviews />
-            <Comparison />
-            <FAQ />
-            <CTAForm />
-          </main>
-          <Footer />
-          <StickyCTA />
-          <DialogHost />
-          <ToastHost />
-        </div>
-      </UIProvider>
-    </ThemeProvider>
+    <div className="root-page">
+      <JsonLdHome />
+      <ClientHome />
+    </div>
   );
 }
