@@ -1,3 +1,5 @@
+import { asset } from "@/lib/utils";
+
 export interface Product {
   id: string;
   name: string;
@@ -21,7 +23,7 @@ export const products: Product[] = [
     description:
       "Классический светильник с лампой Эдисона в латунном корпусе. Тёплый янтарный свет создаёт уютную атмосферу.",
     features: ["Лампа Эдисона в комплекте", "Латунный корпус", "Диммер", "Высота 42 см"],
-    image: "/placeholder-lamp-1.svg",
+    image: asset("/placeholder-lamp-1.svg"),
     tags: ["ретро", "диммер", "латунь"],
     rating: 4.9,
     reviewCount: 127,
@@ -35,7 +37,7 @@ export const products: Product[] = [
     description:
       "Зелёный банковский светильник — икона стиля арт-деко. Стеклянный абажур мягко рассеивает свет.",
     features: ["Стеклянный абажур", "Арт-деко стиль", "Поворотный плафон", "USB-C зарядка"],
-    image: "/placeholder-lamp-2.svg",
+    image: asset("/placeholder-lamp-2.svg"),
     tags: ["ретро", "USB-C", "арт-деко"],
     rating: 4.8,
     reviewCount: 89,
@@ -48,7 +50,7 @@ export const products: Product[] = [
     description:
       "Индустриальный светильник на гибкой ножке. Идеален для рабочего стола и мастерской.",
     features: ["Гибкая ножка", "Металлический корпус", "Сменная лампа E27", "Высота до 55 см"],
-    image: "/placeholder-lamp-3.svg",
+    image: asset("/placeholder-lamp-3.svg"),
     tags: ["индустриальный", "гибкая ножка"],
     rating: 4.7,
     reviewCount: 64,
@@ -61,7 +63,7 @@ export const products: Product[] = [
     description:
       "Миниатюрный светильник в стиле Тиффани. Витражный абажур ручной работы создаёт волшебную игру цвета.",
     features: ["Витражное стекло", "Ручная работа", "Бронзовое основание", "Компактный размер"],
-    image: "/placeholder-lamp-4.svg",
+    image: asset("/placeholder-lamp-4.svg"),
     tags: ["ретро", "тиффани", "витраж"],
     rating: 5.0,
     reviewCount: 42,
@@ -74,7 +76,7 @@ export const products: Product[] = [
     description:
       "Легендарный «грибок» из 70-х. Мягкие формы и тёплый свет — воплощение ретро-уюта.",
     features: ["Стиль 70-х", "Мягкий рассеянный свет", "Несколько цветов", "Диммер"],
-    image: "/placeholder-lamp-5.svg",
+    image: asset("/placeholder-lamp-5.svg"),
     tags: ["ретро", "70-е", "диммер"],
     rating: 4.6,
     reviewCount: 78,
@@ -87,7 +89,7 @@ export const products: Product[] = [
     description:
       "Стимпанк-светильник из медных труб и вентилей. Уникальный предмет интерьера для смелых.",
     features: ["Медные трубы", "Ручная сборка", "USB-C зарядка", "LED лампа в комплекте"],
-    image: "/placeholder-lamp-6.svg",
+    image: asset("/placeholder-lamp-6.svg"),
     tags: ["стимпанк", "USB-C", "медь"],
     rating: 4.8,
     reviewCount: 35,

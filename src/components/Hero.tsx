@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { siteCopy } from "@/data/copy";
-import { track } from "@/lib/utils";
+import { track, asset } from "@/lib/utils";
 import { useUI } from "@/lib/ui/ui-context";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -153,7 +153,7 @@ function HeroImage() {
       }}
     >
       <Image
-        src="/placeholder-lamp-1.svg"
+        src={asset("/placeholder-lamp-1.svg")}
         alt="Edison Classic — хит продаж"
         fill
         className="object-contain p-8"
